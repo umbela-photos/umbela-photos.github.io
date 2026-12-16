@@ -1,75 +1,32 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { GlobeCode, Menu, X, Apple, Monitor, Terminal, Smartphone, Package } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { ArrowDown, GitFork, Info, Menu, TriangleAlert, X } from "lucide-react";
 import plantAsset from "@/assets/umbela.png";
 
-export const GITHUB = "https://github.com/UmbelaPhotos/";
-
-export const desktopDownloads = [
-  {
-    os: "Windows",
-    icon: Monitor,
-    file: "umbela-core_1.0.0_windows_x86_64.msi",
-    size: "24.8 MB",
-    href: `${GITHUB}umbela-core/releases/latest`,
-    note: "Windows 10 / 11 · x86_64",
-  },
-  {
-    os: "macOS",
-    icon: Apple,
-    file: "umbela-core_1.0.0_darwin_universal.dmg",
-    size: "26.1 MB",
-    href: `${GITHUB}umbela-core/releases/latest`,
-    note: "macOS 12+ · Apple Silicon & Intel",
-  },
-  {
-    os: "Linux",
-    icon: Terminal,
-    file: "umbela-core_1.0.0_linux_amd64.tar.gz",
-    size: "22.4 MB",
-    href: `${GITHUB}umbela-core/releases/latest`,
-    note: "amd64 / arm64 · .deb, .rpm, AUR",
-  },
-];
-
-export const mobileDownloads = [
-  {
-    store: "Google Play",
-    icon: Smartphone,
-    href: "https://play.google.com/store/apps/details?id=photos.umbela",
-    note: "Android 9.0+",
-  },
-  {
-    store: "App Store",
-    icon: Apple,
-    href: "https://apps.apple.com/app/umbela-photos/id0000000000",
-    note: "iOS 16+ (TestFlight beta)",
-  },
-  {
-    store: "F-Droid",
-    icon: Package,
-    href: "https://f-droid.org/packages/photos.umbela/",
-    note: "Fully reproducible, FOSS build",
-  },
-];
+export const GITHUB = "https://github.com/UmbelaPhotos";
+export const SERVER_REPO = `${GITHUB}/Umbela-Server`;
+export const APP_REPO = `${GITHUB}/Umbela-App`;
 
 const nav = [
-  { label: "Features", to: "/#features" },
-  { label: "Architecture", to: "/#architecture" },
-  { label: "How it Works", to: "/how-it-works" },
-  { label: "Downloads", to: "/downloads" },
+  { label: "Get started", to: "/get-started" },
+  { label: "Leave Google Photos", to: "/guides/google-takeout" },
+  { label: "App", to: "/app" },
+  { label: "Server", to: "/server" },
+  { label: "AI models", to: "/ai-models" },
+  { label: "Security", to: "/security" },
+  { label: "FAQ", to: "/faq" },
+];
+
+const more = [
+  { label: "How it works", to: "/how-it-works" },
   { label: "Contribute", to: "/contribute" },
-] as const;
+];
 
 export function Logo() {
   return (
     <Link to="/" className="flex min-w-0 items-center gap-2.5">
-      <img
-        src={plantAsset}
-        alt="umbela Photos logo"
-        className="h-10 w-10 shrink-0 rounded-xl object-cover"
-      />
-      <span className="truncate font-display text-lg font-bold text-primary-deep">Umbela Photos</span>
+      <img src={plantAsset} alt="" className="h-11 w-11 shrink-0 rounded-full object-cover" />
+      <span className="truncate text-2xl font-semibold text-white">Umbela</span>
     </Link>
   );
 }
@@ -84,15 +41,16 @@ export function PillLink({
   href?: string;
   to?: string;
   children: React.ReactNode;
-  variant?: "primary" | "ghost";
+  variant?: "primary" | "ghost" | "light";
   className?: string;
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 active:scale-[0.98]";
-  const styles =
-    variant === "primary"
-      ? "text-primary-foreground shadow-[var(--shadow-bloom)] hover:-translate-y-0.5 hover:brightness-110 [background-image:var(--gradient-bloom)]"
-      : "glass-card gradient-ring text-primary-deep hover:-translate-y-0.5 hover:bg-white/90";
+    "inline-flex items-center justify-center gap-2 rounded-md border px-5 py-2.5 text-base transition-colors";
+  const styles = {
+    primary: "border-primary bg-primary text-white hover:border-primary-deep hover:bg-primary-deep",
+    ghost: "border-primary text-primary hover:bg-primary hover:text-white",
+    light: "border-white text-white hover:bg-white hover:text-primary-deep",
+  }[variant];
   const cls = `${base} ${styles} ${className}`;
   if (to) {
     return (
@@ -110,49 +68,45 @@ export function PillLink({
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `text-base text-white underline-offset-8 hover:underline ${isActive ? "underline" : ""}`;
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3.5 lg:flex lg:justify-between">
+    <header className="bg-primary-deep">
+      <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8">
         <Logo />
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-5 xl:flex">
           {nav.map((n) => (
-            <Link
-              key={n.label}
-              to={n.to}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-            >
+            <NavLink key={n.to} to={n.to} className={linkClass}>
               {n.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
-        <div className="hidden lg:block">
-          <PillLink to="/downloads">Download</PillLink>
+        <div className="hidden xl:block">
+          <PillLink to="/get-started" variant="light" className="!py-1.5">
+            Download Umbela <ArrowDown className="h-4 w-4" />
+          </PillLink>
         </div>
         <button
           aria-label="Toggle navigation"
+          aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="glass-card grid h-10 w-10 shrink-0 place-items-center rounded-full text-primary-deep lg:hidden"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-white text-white xl:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
       {open && (
-        <div className="border-t border-border/60 bg-background/95 px-5 py-4 lg:hidden">
-          <div className="flex flex-col gap-4">
+        <div className="border-t border-white/20 px-5 py-5 xl:hidden">
+          <nav className="flex flex-col gap-4" onClick={() => setOpen(false)}>
             {nav.map((n) => (
-              <Link
-                key={n.label}
-                to={n.to}
-                onClick={() => setOpen(false)}
-                className="text-sm font-medium text-muted-foreground"
-              >
+              <NavLink key={n.to} to={n.to} className={linkClass}>
                 {n.label}
-              </Link>
+              </NavLink>
             ))}
-            <PillLink to="/downloads" className="w-full">
-              Download
+            <PillLink to="/get-started" variant="light" className="w-full">
+              Download Umbela <ArrowDown className="h-4 w-4" />
             </PillLink>
-          </div>
+          </nav>
         </div>
       )}
     </header>
@@ -160,39 +114,185 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const link = "text-white/85 underline-offset-4 hover:text-white hover:underline";
   return (
-    <footer className="border-t border-border/60 bg-card/50">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2">
+    <footer className="bg-primary-deep text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo />
-          <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-            Privacy-first, self-hosted photo management. Written in Go, encrypted end to end, owned entirely
-            by you.
+          <p className="mt-4 max-w-sm text-white/85">
+            A self-hosted photo library, end-to-end encrypted and served only over Tor.
           </p>
         </div>
-        <nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm sm:justify-end">
-          <a href={GITHUB} className="text-muted-foreground transition-colors hover:text-primary">
-            <span className="inline-flex items-center gap-1.5">
-              <GlobeCode className="h-4 w-4" /> GitHub
-            </span>
+        <nav className="flex flex-col items-start gap-2.5">
+          <p className="font-semibold uppercase">Learn</p>
+          {[...nav, ...more].map((n) => (
+            <Link key={n.to} to={n.to} className={link}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <nav className="flex flex-col items-start gap-2.5">
+          <p className="font-semibold uppercase">Source code</p>
+          <a href={SERVER_REPO} className={`${link} inline-flex items-center gap-1.5`}>
+            <GitFork className="h-4 w-4" /> Umbela Server
           </a>
-          <Link to="/downloads" className="text-muted-foreground transition-colors hover:text-primary">
-            Downloads
-          </Link>
-          <Link to="/how-it-works" className="text-muted-foreground transition-colors hover:text-primary">
-            How it Works
-          </Link>
-          <Link to="/contribute" className="text-muted-foreground transition-colors hover:text-primary">
-            Contribute
-          </Link>
-          <a href="https://nlnet.nl/NGI0/" className="text-muted-foreground transition-colors hover:text-primary">
-            NLnet NGI Grant
+          <a href={APP_REPO} className={`${link} inline-flex items-center gap-1.5`}>
+            <GitFork className="h-4 w-4" /> Umbela App
           </a>
         </nav>
       </div>
-      <div className="mx-auto max-w-6xl px-5 pb-8 text-xs text-muted-foreground">
-        © {new Date().getFullYear()}. Open source, forever.
+      <div className="mx-auto max-w-6xl border-t border-white/20 px-5 py-6 text-sm text-white/70">
+        Free software under the AGPL-3.0.
       </div>
     </footer>
+  );
+}
+
+export function Page({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <main className="flex-1">{children}</main>
+      <SiteFooter />
+    </div>
+  );
+}
+
+export function PageHero({
+  badge,
+  title,
+  actions,
+  children,
+}: {
+  badge: string;
+  title: React.ReactNode;
+  actions?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="mb-14">
+      <section className="bg-primary-deep px-5 pb-16 pt-10 text-center text-white">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-base font-semibold">{badge}</p>
+          <h1 className="mt-3 text-balance text-4xl font-light leading-tight sm:text-6xl">{title}</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-pretty text-xl text-white/90">{children}</p>
+          {actions && <div className="mt-9 flex flex-wrap justify-center gap-3">{actions}</div>}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function Code({ children }: { children: string }) {
+  return (
+    <pre className="mt-4 overflow-x-auto rounded-2xl bg-primary-deep p-4 font-mono text-xs leading-relaxed text-primary-foreground/90">
+      <code>{children}</code>
+    </pre>
+  );
+}
+
+export function Callout({
+  title,
+  warning = false,
+  children,
+}: {
+  title: string;
+  warning?: boolean;
+  children: React.ReactNode;
+}) {
+  const Icon = warning ? TriangleAlert : Info;
+  return (
+    <aside
+      className={`mt-5 flex gap-3 rounded-2xl border p-4 text-sm leading-relaxed ${
+        warning ? "border-amber-300 bg-amber-50 text-amber-950" : "border-border bg-accent/40 text-foreground"
+      }`}
+    >
+      <Icon className="mt-0.5 h-5 w-5 shrink-0" />
+      <div className="min-w-0">
+        <p className="font-semibold">{title}</p>
+        <div className="mt-1 space-y-2">{children}</div>
+      </div>
+    </aside>
+  );
+}
+
+export function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+  return (
+    <section className="panel rounded-3xl p-6 sm:p-8">
+      <div className="flex items-center gap-4">
+        <span
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold text-primary-foreground bg-primary"
+          
+        >
+          {n}
+        </span>
+        <h2 className="text-xl font-light sm:text-2xl">{title}</h2>
+      </div>
+      <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{children}</div>
+    </section>
+  );
+}
+
+export function Split({
+  label,
+  title,
+  image,
+  alt,
+  phone = false,
+  flip = false,
+  children,
+}: {
+  label: string;
+  title: string;
+  image: string;
+  alt: string;
+  phone?: boolean;
+  flip?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 lg:grid-cols-2 lg:gap-16">
+      <div className={flip ? "lg:order-last" : ""}>
+        <p className="uppercase text-primary">{label}</p>
+        <h2 className="mt-3 text-balance text-3xl font-light sm:text-4xl">{title}</h2>
+        <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">{children}</div>
+      </div>
+      {phone ? (
+        <div className="mx-auto w-full max-w-[260px] rounded-[2.75rem] bg-primary-deep p-2.5">
+          <img src={image} alt={alt} loading="lazy" className="w-full rounded-[2.2rem] bg-white" />
+        </div>
+      ) : (
+        <img src={image} alt={alt} loading="lazy" className="w-full rounded-3xl" />
+      )}
+    </section>
+  );
+}
+
+export function Cards({
+  title,
+  items,
+}: {
+  title: string;
+  items: { icon: React.ComponentType<{ className?: string }>; title: string; body: string }[];
+}) {
+  return (
+    <section className="mx-auto max-w-6xl px-5 py-14">
+      <h2 className="text-3xl font-light sm:text-4xl">{title}</h2>
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((f) => (
+          <article key={f.title} className="panel rounded-3xl p-7">
+            <div
+              className="grid h-11 w-11 place-items-center rounded-2xl text-primary-foreground bg-primary"
+              
+            >
+              <f.icon className="h-5 w-5" />
+            </div>
+            <h3 className="mt-5 text-xl font-bold">{f.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
