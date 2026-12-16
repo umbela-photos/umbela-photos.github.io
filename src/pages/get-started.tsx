@@ -98,6 +98,12 @@ export default function GetStartedPage() {
           <p>If you want it to start by itself every time you log in in your computer:</p>
           <Code>{`umbela-cli stop
 umbela-cli startup`}</Code>
+          <Callout title="If you use startup, don't use start">
+            <p>
+              <code>start</code> generates a new key, so your server would no longer start by itself. If it's off, run{" "}
+              <code>umbela-cli stop</code> and then <code>umbela-cli startup</code>.
+            </p>
+          </Callout>
         </Step>
 
         <p className="pt-4 text-center text-sm text-muted-foreground">
