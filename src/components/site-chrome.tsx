@@ -3,9 +3,9 @@ import { Link, NavLink } from "react-router-dom";
 import { ArrowDown, GitFork, Info, Menu, TriangleAlert, X } from "lucide-react";
 import plantAsset from "@/assets/umbela.png";
 
-export const GITHUB = "https://github.com/UmbelaPhotos";
-export const SERVER_REPO = `${GITHUB}/Umbela-Server`;
-export const APP_REPO = `${GITHUB}/Umbela-App`;
+export const GITHUB = "https://github.com/umbela-photos";
+export const SERVER_REPO = `${GITHUB}/umbela-server`;
+export const APP_REPO = `${GITHUB}/umbela-app`;
 
 const nav = [
   { label: "Get started", to: "/get-started" },

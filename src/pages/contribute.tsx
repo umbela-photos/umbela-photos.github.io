@@ -14,8 +14,8 @@ const repos = [
     name: "Umbela Server",
     stack: "Go · SQLite · Tor · ONNX Runtime",
     href: SERVER_REPO,
-    code: `git clone https://github.com/UmbelaPhotos/Umbela-Server
-cd Umbela-Server
+    code: `git clone https://github.com/umbela-photos/umbela-server
+cd umbela-server
 # needs a C compiler, pkg-config and libvips
 CGO_ENABLED=1 go build -o umbela-cli ./cmd/umbela-cli
 go test ./...`,
@@ -24,8 +24,8 @@ go test ./...`,
     name: "Umbela App",
     stack: "Flutter · Dart · Arti",
     href: APP_REPO,
-    code: `git clone https://github.com/UmbelaPhotos/Umbela-App
-cd Umbela-App
+    code: `git clone https://github.com/umbela-photos/umbela-app
+cd umbela-app
 tool/sync_tor_plugin.sh
 flutter pub get
 flutter run
