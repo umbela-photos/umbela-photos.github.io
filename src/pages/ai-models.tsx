@@ -1,5 +1,5 @@
 import { BookOpen, ScanFace, Search, Users } from "lucide-react";
-import { Callout, Cards, Code, Page, PageHero, PillLink, SERVER_REPO, Split } from "@/components/site-chrome";
+import { Callout, Cards, Code, Page, PageHero, PillLink, SERVER_REPO, Split, Terminal } from "@/components/site-chrome";
 import { useDocumentTitle } from "@/hooks/use-document-title";
 
 const included = [
@@ -68,17 +68,23 @@ export default function AiModelsPage() {
 
       <section className="mx-auto max-w-3xl px-5 py-14 pb-24">
         <div className="panel rounded-3xl p-7 sm:p-10">
-          <h2 className="text-2xl font-light sm:text-3xl">Add your model in two commands</h2>
+          <h2 className="text-2xl font-light sm:text-3xl">Add your model in two steps</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            If you trained it with Ultralytics, export it to ONNX and hand it to Umbela. It's encrypted into your
-            library like everything else.
+            If you trained it with Ultralytics, export it to ONNX. In Umbela Desktop, go to <strong>Library</strong>,
+            press <strong>Add AI model</strong> and choose the file. It's encrypted into your library like everything
+            else.
           </p>
-          <Code>{`yolo export model=best.pt format=onnx
-umbela-cli add-ai-model best.onnx --type detection`}</Code>
-          <p className="mt-4 leading-relaxed text-muted-foreground">
-            Use <code>--type classification</code> for a classifier. To analyze the photos you already had:
+          <Code>yolo export model=best.pt format=onnx</Code>
+          <p className="mt-4 mb-4 leading-relaxed text-muted-foreground">
+            To analyze the photos you already had, press <strong>Analyze</strong>.
           </p>
-          <Code>umbela-cli apply-ai</Code>
+          <Terminal>
+            <Code>umbela-cli add-ai-model best.onnx --type detection</Code>
+            <p className="text-sm text-muted-foreground">
+              Use <code>--type classification</code> for a classifier. To analyze the photos you already had:
+            </p>
+            <Code>umbela-cli apply-ai</Code>
+          </Terminal>
           <Callout title="You can skip all of this">
             <p>Search and people work with the included models. Custom models are there if you want them.</p>
           </Callout>

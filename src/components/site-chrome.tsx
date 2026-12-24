@@ -6,6 +6,7 @@ import plantAsset from "@/assets/umbela.png";
 export const GITHUB = "https://github.com/umbela-photos";
 export const SERVER_REPO = `${GITHUB}/umbela-server`;
 export const APP_REPO = `${GITHUB}/umbela-app`;
+export const PAGE_REPO = `${GITHUB}/umbela-photos.github.io`;
 
 const nav = [
   { label: "Get started", to: "/get-started" },
@@ -140,6 +141,9 @@ export function SiteFooter() {
           <a href={APP_REPO} className={`${link} inline-flex items-center gap-1.5`}>
             <GitFork className="h-4 w-4" /> Umbela App
           </a>
+          <a href={PAGE_REPO} className={`${link} inline-flex items-center gap-1.5`}>
+            <GitFork className="h-4 w-4" /> This Website!
+          </a>
         </nav>
       </div>
       <div className="mx-auto max-w-6xl border-t border-white/20 px-5 py-6 text-sm text-white/70">
@@ -192,6 +196,37 @@ export function Code({ children }: { children: string }) {
   );
 }
 
+export function Terminal({ children }: { children: React.ReactNode }) {
+  return (
+    <details className="rounded-2xl border border-border p-4">
+      <summary className="cursor-pointer font-semibold text-primary">Prefer the terminal?</summary>
+      <div className="mt-3 space-y-3">{children}</div>
+    </details>
+  );
+}
+
+export function Shot({ src, alt }: { src: string; alt: string }) {
+  return <img src={`screenshots/${src}`} alt={alt} loading="lazy" className="mt-4 w-full" />;
+}
+
+export function Phones({ shots }: { shots: { src: string; above?: string; caption: string }[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
+      {shots.map((s) => (
+        <figure key={s.src}>
+          {/* Narrower when there are two, so the column is as tall as the others. */}
+          <div className={s.above ? "mx-auto flex w-[90%] flex-col gap-3" : ""}>
+            {[s.above, s.src].filter(Boolean).map((src) => (
+              <img key={src} src={`screenshots/${src}`} alt={s.caption} loading="lazy" className="w-full rounded-3xl border border-border" />
+            ))}
+          </div>
+          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{s.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 export function Callout({
   title,
   warning = false,
@@ -239,6 +274,7 @@ export function Split({
   title,
   image,
   alt,
+  second,
   phone = false,
   flip = false,
   children,
@@ -247,6 +283,7 @@ export function Split({
   title: string;
   image: string;
   alt: string;
+  second?: { image: string; alt: string };
   phone?: boolean;
   flip?: boolean;
   children: React.ReactNode;
@@ -258,8 +295,14 @@ export function Split({
         <h2 className="mt-3 text-balance text-3xl font-light sm:text-4xl">{title}</h2>
         <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">{children}</div>
       </div>
-      {phone ? (
-        <div className="mx-auto w-full max-w-[260px] rounded-[2.75rem] bg-primary-deep p-2.5">
+      {second ? (
+        <div className="mx-auto flex w-full max-w-[320px] flex-col gap-4">
+          {[{ image, alt }, second].map((s) => (
+            <img key={s.image} src={s.image} alt={s.alt} loading="lazy" className="w-full rounded-3xl border border-border" />
+          ))}
+        </div>
+      ) : phone ? (
+        <div className="mx-auto w-full max-w-[260px] rounded-[2.75rem] bg-primary-deep p-2">
           <img src={image} alt={alt} loading="lazy" className="w-full rounded-[2.2rem] bg-white" />
         </div>
       ) : (

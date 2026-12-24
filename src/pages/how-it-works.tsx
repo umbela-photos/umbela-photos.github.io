@@ -96,7 +96,7 @@ export default function HowItWorksPage() {
           ))}
         </ol>
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          Photos you import on the computer with <code>umbela-cli add</code> take the same path, minus Tor: they
+          Photos you import on the computer take the same path, minus Tor: they
           are processed and encrypted right there.
         </p>
       </section>

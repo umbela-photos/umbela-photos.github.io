@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, Check, Download, GitFork, Images, LockKeyhole, QrCode, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Page, PillLink, SERVER_REPO, Split } from "@/components/site-chrome";
+import { Page, Phones, PillLink, SERVER_REPO, Split } from "@/components/site-chrome";
 import { useDocumentTitle } from "@/hooks/use-document-title";
 
 const steps = [
@@ -38,11 +38,14 @@ export default function Index() {
         <h1 className="mx-auto max-w-4xl text-balance text-5xl font-light leading-tight sm:text-7xl">
           Out of Google storage?
         </h1>
-        <p className="mx-auto mt-7 max-w-2xl text-pretty text-xl sm:text-2xl">
-          One executable, 4 commands and it's on!
-        </p>
         <p className="mx-auto mt-3 max-w-2xl text-pretty text-lg text-white/85 sm:text-xl">
-          No need for Docker, opening ports or tech skills.
+          Got an old computer gathering dust?
+        </p>
+        <p className="mx-auto max-w-2xl text-pretty text-lg text-white/85 sm:text-xl">
+          Turn it into your own photo cloud!
+        </p>
+        <p className="mx-auto mt-7 max-w-2xl text-pretty text-xl sm:text-2xl">
+          Two apps, a few clicks, and you're up and running!
         </p>
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           <PillLink to="/get-started" variant="light">
@@ -54,6 +57,27 @@ export default function Index() {
         </div>
         <p className="mt-6 text-white/75">Free and open source. Linux, Windows, macOS and Raspberry Pi.</p>
       </section>
+
+      <Split
+        flip
+        label="The desktop app"
+        title="One download, and your computer is your cloud"
+        image="screenshots/desktop-library.png"
+        alt="Umbela Desktop showing the buttons to add and analyze photos"
+      >
+        <p>
+          No Docker, no opening ports, no VPN. Just clicks: in one window you create your library, add your photos,
+          pair your phone and press Start server. Umbela Desktop takes care of the rest, including being reachable when
+          you leave home.
+        </p>
+        <p>Running out of space? Plug in a bigger disk. That's the whole upgrade plan.</p>
+        <p>
+          No screen, or you prefer the terminal? <code>umbela-cli</code> does the same.
+        </p>
+        <Link to="/server" className={link}>
+          See the server <ArrowRight className="h-4 w-4" />
+        </Link>
+      </Split>
 
       <section className="mx-auto max-w-6xl px-5 py-20">
         <div className="text-center">
@@ -85,39 +109,34 @@ export default function Index() {
       </section>
 
       <Split
-        phone
         label="The app"
         title="It feels like the gallery you already know"
-        image="screenshots/search-forest.jpg"
-        alt="Search results in the Umbela app"
+        phone
+        image="screenshots/app-photos.jpg"
+        alt="Photo timeline in the Umbela app"
       >
         <p>
-          Scroll through your years, make albums, mark your favorites, find that photo from the forest by typing
-          "forest". New photos back up by themselves when you're on Wi-Fi.
+          Scroll through your years, make albums, mark your favorites, find that photo of your cat by typing
+          "cats". New photos back up by themselves when you're on Wi-Fi.
         </p>
         <Link to="/app" className={link}>
           Meet the app <ArrowRight className="h-4 w-4" />
         </Link>
       </Split>
 
-      <Split
-        flip
-        label="The server"
-        title="One download, and your computer is your cloud"
-        image="umbela.png"
-        alt="The Umbela plant, a purple onion with flowers"
-      >
-        <p>
-          There's no stack of services to assemble and keep alive. It's one program: you create your library,
-          start it, and it takes care of the rest, including being reachable when you leave home.
-        </p>
-        <p>Running out of space? Plug in a bigger disk. That's the whole upgrade plan.</p>
-        <Link to="/server" className={link}>
-          See the server <ArrowRight className="h-4 w-4" />
-        </Link>
-      </Split>
+      <section className="mx-auto max-w-6xl px-5 py-14">
+        <Phones
+          shots={[
+            { above: "app-search-cities.jpg", src: "app-search.jpg", caption: "Search" },
+            { src: "app-albums.jpg", caption: "Albums" },
+            { src: "app-places.jpg", caption: "Places" },
+            { src: "app-info.jpg", caption: "Every detail of a photo" },
+          ]}
+        />
+      </section>
 
       <Split
+        flip
         label="AI"
         title="The smart stuff, without the spying"
         image="screenshots/face-detection.jpg"
@@ -125,7 +144,11 @@ export default function Index() {
       >
         <p>
           Search by describing a photo and see your pictures grouped by person. It all runs on your own phone and
-          computer, so nobody is looking at your family's faces but you.
+          computer, so nobody is looking at your family's faces but you. 
+        </p>
+        <p>  
+          It's your own AI: add your detection and
+          classification models, turn off the included ones, or change whatever you want. It's all open source.
         </p>
         <Link to="/ai-models" className={link}>
           How the AI works <ArrowRight className="h-4 w-4" />

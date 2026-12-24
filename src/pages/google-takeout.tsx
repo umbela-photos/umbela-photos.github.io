@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Callout, Code, Page, PageHero, Step } from "@/components/site-chrome";
+import { Callout, Code, Page, PageHero, Shot, Step, Terminal } from "@/components/site-chrome";
 import { useDocumentTitle } from "@/hooks/use-document-title";
 
 const link = "font-semibold text-primary underline underline-offset-4";
@@ -87,25 +87,33 @@ export default function GoogleTakeoutPage() {
         <Step n={6} title="Import the folder">
           <p>
             If you haven't created your Vault yet, do the first two steps of{" "}
-            <Link to="/get-started" className={link}>Get started</Link>. Then pass the <strong>folder</strong> to <code>add</code>:
+            <Link to="/get-started" className={link}>Get started</Link>. Then, in Umbela Desktop, go to{" "}
+            <strong>Library</strong>, press <strong>Add photos</strong> and choose the <strong>folder</strong>.
           </p>
-          <Code>umbela-cli add ~/Downloads/takeout</Code>
+          <Shot src="desktop-add-folder.png" alt="Choosing the folder with the photos in Umbela Desktop" />
           <p>
-            Each folder of the export becomes an album, including Google's "Photos from 2024" type of folders.
-            If you don't want albums:
+            Each folder of the export becomes an album, including Google's "Photos from 2024" type of folders. If you
+            don't want albums, uncheck <strong>Create albums from folders</strong>.
           </p>
-          <Code>umbela-cli add --no-albums ~/Downloads/takeout</Code>
           <p>
             It can take a while: every photo is resized, encrypted and analyzed for search and people. Photos that
             are already in your Vault are skipped, so it's safe to run it again.
           </p>
+          <Terminal>
+            <Code>umbela-cli add ~/Downloads/takeout</Code>
+            <p>And without albums:</p>
+            <Code>umbela-cli add --no-albums ~/Downloads/takeout</Code>
+          </Terminal>
         </Step>
 
         <Step n={7} title="Check it on your phone">
           <p>
-            Start the server with <code>umbela-cli start</code> and open the app. Look at a few old photos, their
-            dates and their places, and compare the number of photos with what you expected.
+            Press <strong>Start server</strong> and open the app. Look at a few old photos, their dates and their
+            places, and compare the number of photos with what you expected.
           </p>
+          <Terminal>
+            <Code>umbela-cli start</Code>
+          </Terminal>
           <p>
             Once you're happy, move the ZIPs to a backup drive or delete them. They are an unencrypted copy of
             your whole library.

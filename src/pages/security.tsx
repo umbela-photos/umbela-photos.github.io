@@ -17,7 +17,7 @@ const threats: { situation: string; level: Level; detail: string }[] = [
   { situation: "A stranger tries to connect to your server", level: "yes", detail: "Without a paired key they can't connect at all." },
   { situation: "Someone gets your pairing QR, but not your password", level: "yes", detail: "They can't read, upload or delete anything. They can try passwords against your server, so use a strong one." },
   { situation: "Someone compromises your computer while the server runs", level: "partly", detail: "The server never has the key of your library. But if you type your password on that computer, they can capture it." },
-  { situation: "Someone compromises your phone, or steals it unlocked", level: "partly", detail: "With the biometric lock on, the app locks as soon as you leave it, and you can cut that phone off with umbela-cli remove-phone. But whoever gets in while it's open, or has malware on it, can see your photos." },
+  { situation: "Someone compromises your phone, or steals it unlocked", level: "partly", detail: "With the biometric lock on, the app locks as soon as you leave it, and you can cut that phone off by removing it on your computer. But whoever gets in while it's open, or has malware on it, can see your photos." },
 ];
 
 const layers = [
@@ -97,8 +97,8 @@ export default function SecurityPage() {
             <article className="panel rounded-3xl p-6">
               <h3 className="text-lg font-bold">You pair your phone</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                <code>umbela-cli pair</code> creates a key just for that phone and hands it over in the QR. Your
-                server only keeps the public half.
+                <strong>Pair a phone</strong> (or <code>umbela-cli pair</code>) creates a key just for that phone and
+                hands it over in the QR. Your server only keeps the public half.
               </p>
             </article>
             <article className="panel rounded-3xl p-6">
@@ -111,8 +111,8 @@ export default function SecurityPage() {
             <article className="panel rounded-3xl p-6">
               <h3 className="text-lg font-bold">Everyone else is left out</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Without one of those keys they can't decrypt it, so they never get as far as your server. There's no
-                login page to find, scan or attack.
+                Without one of those keys, your server stays hidden inside the Tor network: they can't find it or connect
+                to it. There's no login page to find, scan or attack.
               </p>
             </article>
           </div>
@@ -184,8 +184,8 @@ export default function SecurityPage() {
             <article className="panel rounded-3xl p-6">
               <h3 className="text-lg font-bold">From your computer: Fresh start</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                With the server stopped, <code>umbela-cli fresh-start</code> replaces the address and keys and
-                forgets every paired phone. Your photos are not touched.
+                With the server stopped, <strong>Reset server identity</strong> (or <code>umbela-cli fresh-start</code>)
+                replaces the address and keys and forgets every paired phone. Your photos are not touched.
               </p>
             </article>
           </div>
